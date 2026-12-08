@@ -396,7 +396,7 @@
         <div class="section-tag mono"><span>06</span> Enquire</div>
         <h2 class="display-lg reveal">Build <em>lightly.</em><br/>Live <em>deeply.</em></h2>
         <p class="lede reveal">To register interest in Dhammananda Vihara, or to talk to us about a sustainable home of your own, write to the studio.</p>
-        <form class="contact-form" id="contactForm">
+        <form class="contact-form" id="contactForm" action="https://api.kuvirahabitat.com/enquiry" method="post" novalidate>
           <label><span class="mono">Name</span><input name="name" required autocomplete="name" /></label>
           <label><span class="mono">Email</span><input name="email" type="email" required autocomplete="email" /></label>
           <label class="full"><span class="mono">Interest</span>
@@ -408,7 +408,11 @@
             </select>
           </label>
           <label class="full"><span class="mono">Message</span><textarea name="message" rows="3"></textarea></label>
-          <button type="submit" class="btn btn-solid mono">Send enquiry <span>→</span></button>
+          <label class="hp" aria-hidden="true">Company<input name="company" tabindex="-1" autocomplete="off" /></label>
+          <div class="form-foot full">
+            <button type="submit" class="btn btn-solid mono">Send enquiry <span>→</span></button>
+            <p class="form-status mono" role="status" aria-live="polite"></p>
+          </div>
         </form>
       </div>
     </section>

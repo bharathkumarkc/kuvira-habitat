@@ -262,6 +262,14 @@ figcaption { margin-top: 12px; opacity: .6; font-size: 10px !important; }
 .btn-solid { background: var(--bone); color: var(--ink); border-color: var(--bone); justify-self: start; }
 .btn-solid:hover { background: var(--sage); color: var(--ink); border-color: var(--sage); }
 
+.hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.form-foot { display: flex; align-items: center; gap: 28px; flex-wrap: wrap; }
+.form-foot .btn { margin-top: 0; }
+.btn:disabled { opacity: .55; cursor: wait; }
+.form-status { margin: 0; opacity: .85; max-width: 460px; line-height: 1.7; text-transform: none; letter-spacing: .04em; font-size: 12px; }
+.form-status[data-kind="ok"] { color: var(--sage); }
+.form-status[data-kind="error"] { color: #e4a07a; }
+
 /* footer */
 .footer { background: var(--ink); color: var(--bone); padding: 80px var(--pad) 36px; position: relative; z-index: 2; border-top: 1px solid var(--line); }
 .footer-top { display: flex; justify-content: space-between; align-items: end; gap: 40px; flex-wrap: wrap; padding-bottom: 60px; border-bottom: 1px solid var(--line); }

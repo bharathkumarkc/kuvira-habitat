@@ -1,0 +1,16 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "kuvira-enquiry",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "routes": [{ "pattern": "api.kuvirahabitat.com", "custom_domain": true }],
+  // Sender is locked to the studio's own address; the destination inbox is the
+  // TO_ADDRESS secret (`wrangler secret put TO_ADDRESS`), kept out of the repo.
+  "send_email": [{ "name": "EMAIL", "allowed_sender_addresses": ["enquiries@kuvirahabitat.com"] }],
+  "vars": {
+    "FROM_ADDRESS": "enquiries@kuvirahabitat.com",
+    "ALLOWED_ORIGINS": "https://kuvirahabitat.com,https://www.kuvirahabitat.com"
+  },
+  "observability": { "enabled": true }
+}

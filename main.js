@@ -87,14 +87,33 @@
     }, { passive: false });
   }
 
-  // Contact form → mailto (static hosting, no backend)
+  // Contact form → Cloudflare Worker (sends the email server-side)
   const form = $('#contactForm');
-  form.addEventListener('submit', e => {
+  const status = $('.form-status', form);
+  const submitBtn = $('button[type="submit"]', form);
+  const setStatus = (msg, kind) => { status.textContent = msg; status.dataset.kind = kind || ''; };
+  form.addEventListener('submit', async e => {
     e.preventDefault();
-    const d = new FormData(form);
-    const subject = `Enquiry: ${d.get('interest')}`;
-    const body = `Name: ${d.get('name')}\nEmail: ${d.get('email')}\nInterest: ${d.get('interest')}\n\n${d.get('message') || ''}`;
-    location.href = `mailto:hello@kuvirahabitat.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    const d = Object.fromEntries(new FormData(form));
+    if (!d.name.trim()) return setStatus('Please enter your name.', 'error');
+    if (!/^\S+@\S+\.\S{2,}$/.test(d.email.trim())) return setStatus('Please enter a valid email address.', 'error');
+    submitBtn.disabled = true;
+    setStatus('Sending…', 'pending');
+    try {
+      const res = await fetch(form.action, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(d),
+      });
+      const out = await res.json().catch(() => ({}));
+      if (!res.ok || !out.ok) throw new Error(out.error || 'Something went wrong. Please try again.');
+      form.reset();
+      setStatus('Thank you. Your enquiry has reached the studio, and we will be in touch soon.', 'ok');
+    } catch (err) {
+      setStatus(err.message && !/fetch/i.test(err.message) ? err.message : 'Network error. Please try again shortly.', 'error');
+    } finally {
+      submitBtn.disabled = false;
+    }
   });
 
   $('#year').textContent = new Date().getFullYear();
