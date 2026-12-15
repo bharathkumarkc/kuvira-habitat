@@ -74,7 +74,7 @@ export default {
 
     try {
       await env.EMAIL.send({
-        from: { email: env.FROM_ADDRESS, name: "KH Constructions Website" },
+        from: { email: env.FROM_ADDRESS, name: "Kuvira Habitat Website" },
         to: env.TO_ADDRESS,
         replyTo: { email, name },
         subject: `Enquiry: ${interest} — ${name}`,

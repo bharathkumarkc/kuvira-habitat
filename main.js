@@ -182,7 +182,7 @@
       const out = await res.json().catch(() => ({}));
       if (!res.ok || !out.ok) throw new Error(out.error || 'Something went wrong. Please try again.');
       form.reset();
-      setStatus('Thank you. Your enquiry has reached KH Constructions, and we will be in touch soon.', 'ok');
+      setStatus('Thank you. Your enquiry has reached Kuvira Habitat, and we will be in touch soon.', 'ok');
     } catch (err) {
       setStatus(err.message && !/fetch|network|load failed/i.test(err.message) ? err.message : 'Network error. Please try again shortly.', 'error');
     } finally {
