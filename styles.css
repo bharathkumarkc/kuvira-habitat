@@ -60,6 +60,8 @@ button { font: inherit; color: inherit; }
 .gnav-inner { max-width: 1180px; margin: 0 auto; height: 56px; display: flex; align-items: center; gap: 28px; padding: 0 22px; }
 .wordmark { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 15px; letter-spacing: .02em; margin-right: auto; }
 .mark { width: 24px; height: 24px; color: var(--clay); }
+.wordmark img { display: block; height: 40px; width: auto; }
+.footer-brand img { display: block; height: 104px; width: auto; }
 .gnav-links { display: flex; gap: 26px; }
 .gnav-links a { font-size: 13px; color: #424245; transition: color .2s; }
 .gnav-links a:hover { color: var(--ink); }
