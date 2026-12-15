@@ -11,7 +11,8 @@ The identity is two marks used together: the **Arch Masthead** (primary logo) an
 | `svg/kuvira-habitat-favicon-*` | Simplest Arch Seal (ring and sun arch only), for 16–48 px: browser tab icon |
 | `svg/kuvira-habitat-seal-*` | **Seal** (Arch Seal): official documents, certificates, rubber stamps, handover packs, letterhead footer |
 | `png/` | The same files as high-resolution PNGs with transparent backgrounds |
-| `letterhead/kuvira-habitat-letterhead.docx` | Word template: type letters straight onto the letterhead (A4) |
+| `letterhead/kuvira-habitat-letter.docx` | Word letter, ready to fill in: ref, date, recipient, subject, body, signature (A4) |
+| `letterhead/kuvira-habitat-letterhead.docx` | Blank Word letterhead (A4) |
 | `letterhead/kuvira-habitat-letterhead-a4.pdf` | Print-ready blank A4 letterhead (vector) |
 
 Variants: `colour` on light backgrounds; `mono` (single ink colour) for one-colour print, stamps and fax;
